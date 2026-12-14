@@ -29,8 +29,9 @@ david-nyamekye-website/
         ├── favicon-180.png     iOS home-screen icon
         ├── favicon.png         Original 128px source
         ├── og-image.jpg        1200x630 social preview card
-        ├── project-play-book.svg
-        ├── project-helpdesk.svg
+        ├── project-play-book.jpg     Screenshot of the live Play Book home page
+        ├── project-portfolio.jpg     Screenshot of this site's home page
+        ├── project-helpdesk.svg      Illustration (the project is not deployed)
         └── project-portfolio.svg
 ```
 
