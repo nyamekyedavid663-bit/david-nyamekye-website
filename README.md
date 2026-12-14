@@ -1,0 +1,127 @@
+# David Nyamekye — website
+
+A static, multi-page website built with plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no backend.
+
+## Structure
+
+```
+david-nyamekye-website/
+├── index.html          Home
+├── about.html          About
+├── solutions.html      Solutions
+├── projects.html       Projects
+├── news.html           News
+├── support.html        Support + FAQ accordion
+├── contact.html        Contact form
+├── css/
+│   └── style.css       One shared stylesheet (design tokens in :root)
+├── js/
+│   └── main.js         One shared script
+├── tools/
+│   └── set-site-url.js Writes canonical tags, sitemap.xml, robots.txt
+└── assets/
+    └── images/
+        ├── logo-96.png         Brand mark (nav + footer, shown at 44px)
+        ├── logo-240.png        Hero coin faces (shown at 118px)
+        ├── logo-440.png        About portrait (shown at 220px)
+        ├── logo.png            Original 480px artwork (source, not loaded)
+        ├── favicon-64.png      Browser tab icon
+        ├── favicon-180.png     iOS home-screen icon
+        ├── favicon.png         Original 128px source
+        ├── og-image.jpg        1200x630 social preview card
+        ├── project-play-book.svg
+        ├── project-helpdesk.svg
+        └── project-portfolio.svg
+```
+
+Every page contains the same navbar and footer, with the current page highlighted in the nav.
+
+## Images
+
+The artwork is served at three sizes because the same file appeared at three very different display sizes. The brand mark is drawn at 44px but was loading a 480px, 353 KB file on all seven pages; the 96px version is 19 KB.
+
+If you replace `logo.png` (or the favicon), regenerate the smaller files rather than pointing the pages back at the original. `logo-96.png`, `logo-240.png` and `logo-440.png` are plain resizes with the alpha channel snapped to 0 or 255 (the original was exported with alpha 252–253, which blurred the edges and blocked PNG compression). Any image editor or https://squoosh.app can reproduce them.
+
+`og-image.jpg` is what appears when the site is shared on WhatsApp, Facebook, X, or LinkedIn. It is a flat 1200x630 composition and can be re-exported at any time.
+
+## Run locally
+
+Open `index.html` directly in a browser, or serve the folder:
+
+```powershell
+python -m http.server 8000
+# or, if Node is installed:
+npx serve .
+```
+
+Then visit http://localhost:8000.
+
+## Contact form
+
+By default the form builds a `mailto:` link in `js/main.js` and opens the visitor's email app. The address is read from the form's `action` attribute, so changing it in `contact.html` is enough.
+
+That fallback silently does nothing on a device with no mail client, so a real endpoint is better. To use Formspree:
+
+1. Create a form at formspree.io and copy its endpoint.
+2. In `contact.html`, set the form's `data-formspree` attribute to that endpoint:
+   `data-formspree="https://formspree.io/f/YOUR_ID"`
+3. Nothing else to change. `js/main.js` detects a valid Formspree endpoint and posts in the background, writing the result into `#form-status`; if the endpoint is still a placeholder it falls back to `mailto:`.
+
+## Deploy
+
+Vercel or Netlify, no configuration needed:
+
+- **Vercel**: import the repository, framework preset “Other”, leave build command and output directory empty.
+- **Netlify**: drag the folder onto app.netlify.com/drop, or connect the repo with no build command and publish directory `.`.
+- **GitHub Pages**: push the folder and enable Pages for the branch root.
+
+### After the first deploy: set the site URL
+
+Canonical tags, `sitemap.xml`, `robots.txt`, and the social preview image all need an absolute URL, which does not exist until the site is live. Once you know the address, run this from the project folder:
+
+```powershell
+node tools/set-site-url.js https://your-site.example
+git add -A
+git commit -m "Point canonical URLs and sitemap at the live domain"
+git push
+```
+
+The script rewrites `<link rel="canonical">`, `og:url`, makes `og:image` absolute, and writes `sitemap.xml` and `robots.txt`. It is safe to run again if you move to a custom domain.
+
+## Editing
+
+- Colours, spacing, fonts, and radii are CSS variables at the top of `css/style.css`.
+- The reveal animation is opt-in: add `reveal` to any element and IntersectionObserver handles it.
+- Update the year automatically via the `<span data-year>` element in each footer.
+- Replace project SVGs in `assets/images/` with real screenshots when available, and keep meaningful `alt` text.
+
+## Tweaking the hero coin
+
+The coin is pure CSS (no images) and lives in `index.html` inside `.stage`:
+
+- **Spin speed** — `animation: spin 6s ease-in-out infinite;` on `.coin`. Lower is faster, higher is slower; it wobbles between `rotateY(-25deg)` and `rotateY(25deg)`.
+- **Size** — `--size: min(220px, 54%);` on `.coin`. It is measured against the square `.stage`, so it scales with the layout.
+- **Thickness** — add or remove `.rim` spans in the HTML; each one uses a different `--z` offset.
+- **Face content** — the coin faces show your logo `assets/images/logo-240.png` (both faces duplicate it so the back reads correctly). Replace that file if you want a different image.
+- **Stage size** — `width: min(430px, 100%);` on `.stage`; the orbit is positioned inside it.
+
+## Tweaking the orbit
+
+The five service labels ride a ring around the coin. The card class is `.orbit-card`, **not** `.card`, because `.card` styles the grid cards on the other pages.
+
+- **Speed** — `--t: 26s` on `.orbit`; the ring runs `ring` and the cards run `face`, both at that tempo.
+- **Radius** — `--r: 178px` on `.orbit`. Smaller screens override it at 620px, 480px, and 400px.
+- **Tilt** — `.tilt` applies `rotateX(calc(var(--tilt) * -1))` with `--tilt: 14deg` on `.stage`, so the ring sits like a halo.
+- **More or fewer cards** — add/remove `.slot` elements and space `--a` evenly: 3 at 0°/120°/240°, 5 at 72° steps, 6 at 60° steps.
+- **Labels** — edit the text inside `.orbit-card`; each has an `.oc-icon` plus a short label.
+- **Pause** — hovering the stage pauses the ring and the cards so they are easy to read.
+
+Coin motion uses the `spin` keyframes (6s ease-in-out, wobble between `rotateY(-25deg)` and `rotateY(25deg)`); the page grid uses the `grid` keyframes (12s); the glow uses `pulse` (4s). All of these are switched off under `prefers-reduced-motion: reduce`.
+
+All coin, orbit, and glow motion is switched off under `prefers-reduced-motion: reduce`.
+
+## Notes
+
+- Content reflects David Nyamekye's real details: Accra, Ghana; email `nyamekyedavid663@gmail.com`; GitHub `nyamekyedavid663-bit`; WhatsApp link `wa.me/233256903036`.
+- The WhatsApp number appears only in the link, not as visible text.
+- No external logos or third-party branding are used.
