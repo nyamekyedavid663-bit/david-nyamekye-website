@@ -108,28 +108,55 @@
     });
   }
 
-  /* ---------- Contact form (opens the visitor's email app) ---------- */
+  /* ---------- Contact form ---------- */
   var form = document.getElementById("contact-form");
 
   if (form) {
     var action = (form.getAttribute("action") || "").trim();
     var address = action.replace(/^mailto:/i, "").split("?")[0].trim();
     var status = document.getElementById("form-status");
+    var button = form.querySelector("button[type=submit]");
 
-    var endpoint = (form.getAttribute("data-formspree") || "").trim();
-    var live = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
+    var setStatus = function (text) {
+      if (status) status.textContent = text;
+    };
+
+    // A configured endpoint posts in the background. Otherwise the form falls
+    // back to handing the message to the visitor's email app.
+    var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+    var live =
+      /^https:\/\/formsubmit\.co\/ajax\/[^\s]+$/i.test(endpoint) ||
+      /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/i.test(endpoint);
 
     if (live) {
-      // Formspree is set up: send the message in the background.
       form.addEventListener("submit", function (event) {
         event.preventDefault();
-        var btn = form.querySelector("button[type=submit]");
-        btn.disabled = true;
-        if (status) status.textContent = "Sending…";
-        fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-          .then(function (r) { if (!r.ok) throw new Error("failed"); form.reset(); if (status) status.textContent = "Thank you! Your message was sent. I’ll reply soon."; })
-          .catch(function () { if (status) status.textContent = "Sorry, that didn’t send. Please email " + address + " or use WhatsApp."; })
-          .then(function () { btn.disabled = false; });
+
+        if (button) button.disabled = true;
+        setStatus("Sending…");
+
+        fetch(endpoint, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          })
+          .then(function (data) {
+            // FormSubmit reports `success: "true"`, Formspree `{ ok: true }`.
+            var sent = data && (data.success === true || data.success === "true" || data.ok === true);
+            if (!sent) throw new Error("not accepted");
+            form.reset();
+            setStatus("Thank you! Your message was sent. I’ll reply soon.");
+          })
+          .catch(function () {
+            setStatus("Sorry, that didn’t send. Please email " + address + " or use WhatsApp.");
+          })
+          .then(function () {
+            if (button) button.disabled = false;
+          });
       });
     } else if (address.indexOf("@") > 0) {
       form.addEventListener("submit", function (event) {

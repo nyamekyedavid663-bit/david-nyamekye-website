@@ -58,14 +58,19 @@ Then visit http://localhost:8000.
 
 ## Contact form
 
-By default the form builds a `mailto:` link in `js/main.js` and opens the visitor's email app. The address is read from the form's `action` attribute, so changing it in `contact.html` is enough.
+Messages are relayed to `nyamekyedavid663@gmail.com` by [FormSubmit](https://formsubmit.co), which needs no account. The endpoint lives in one attribute on the form:
 
-That fallback silently does nothing on a device with no mail client, so a real endpoint is better. To use Formspree:
+```html
+<form id="contact-form" ... data-endpoint="https://formsubmit.co/ajax/nyamekyedavid663@gmail.com">
+```
 
-1. Create a form at formspree.io and copy its endpoint.
-2. In `contact.html`, set the form's `data-formspree` attribute to that endpoint:
-   `data-formspree="https://formspree.io/f/YOUR_ID"`
-3. Nothing else to change. `js/main.js` detects a valid Formspree endpoint and posts in the background, writing the result into `#form-status`; if the endpoint is still a placeholder it falls back to `mailto:`.
+`js/main.js` posts the form in the background and writes the result into `#form-status`. Hidden fields in `contact.html` set the email subject (`_subject`), the table layout (`_template`), and turn off the captcha page (`_captcha`); `_gotcha` and `_honey` are honeypots for bots.
+
+**One-time activation:** the first submission makes FormSubmit email a confirmation link. Until it is clicked, messages are not delivered. Send one test message after deploying.
+
+To change the destination address, edit the `action` and `data-endpoint` attributes together.
+
+To use Formspree instead, replace `data-endpoint` with `https://formspree.io/f/YOUR_ID` — `js/main.js` accepts either host. If `data-endpoint` is missing or not a known host, the form falls back to a `mailto:` link that opens the visitor's email app.
 
 ## Deploy
 
