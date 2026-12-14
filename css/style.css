@@ -649,6 +649,7 @@ p { margin: 0 0 1.1rem; color: var(--color-muted); }
 .project-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .project-card img {
   width: 100%;
+  height: auto; /* let aspect-ratio govern; the HTML height attribute otherwise wins */
   aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 0.45s ease;
