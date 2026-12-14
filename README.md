@@ -31,8 +31,7 @@ david-nyamekye-website/
         ├── og-image.jpg        1200x630 social preview card
         ├── project-play-book.jpg     Screenshot of the live Play Book home page
         ├── project-portfolio.jpg     Screenshot of this site's home page
-        ├── project-helpdesk.svg      Illustration (the project is not deployed)
-        └── project-portfolio.svg
+        └── project-helpdesk.jpg     Screenshot of the locally run manager dashboard
 ```
 
 Every page contains the same navbar and footer, with the current page highlighted in the nav.
