@@ -95,15 +95,10 @@
         <div class="form-panel">
           <h2 style="font-size: 1.6rem;">Send a message</h2>
           <p>Tell me a little about your project and I’ll reply by email.</p>
-          <!-- Messages are relayed to the address below by FormSubmit (formsubmit.co).
-               No account is needed; the first submission emails a confirmation link
-               that must be clicked once to activate delivery. -->
-          <form id="contact-form" action="mailto:nyamekyedavid663@gmail.com" method="post" enctype="text/plain" data-endpoint="https://formsubmit.co/ajax/nyamekyedavid663@gmail.com">
+          <!-- Delivery is handled in js/main.js. With no data-endpoint set, the
+               form falls back to opening the visitor's email app. -->
+          <form id="contact-form" action="mailto:nyamekyedavid663@gmail.com" method="post" enctype="text/plain">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-            <input type="hidden" name="_subject" value="Website enquiry from the contact form">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
             <label for="name">Your name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
 
