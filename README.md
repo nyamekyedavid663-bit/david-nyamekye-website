@@ -38,6 +38,7 @@ david-nyamekye-website/
         ├── project-greenfield.jpg   Screenshot of the Greenfield Academy home page
         ├── project-play-book.jpg     Screenshot of the live Play Book home page
         ├── project-prankme.jpg      Screenshot of the PrankMe home page
+        ├── project-prankhub.jpg     Screenshot of the PrankHub Windows XP desktop
         ├── project-crush.jpg        Screenshot of the Crush Page Generator form
         ├── project-sweetheart.jpg   Screenshot of the Sweetheart landing page
         ├── project-portfolio.jpg     Screenshot of this site's home page
