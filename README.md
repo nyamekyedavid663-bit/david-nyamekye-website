@@ -22,7 +22,7 @@ david-nyamekye-website/
 └── assets/
     └── images/
         ├── logo-96.png         Brand mark (nav + footer, shown at 44px)
-        ├── logo-240.png        Hero coin faces (shown at 118px)
+        ├── logo-240.png        Hero coin faces (shown at 234px on desktop)
         ├── logo-440.png        About portrait (shown at 220px)
         ├── logo.png            Original 480px artwork (source, not loaded)
         ├── favicon-64.png      Browser tab icon
@@ -115,17 +115,17 @@ The script rewrites `<link rel="canonical">`, `og:url`, makes `og:image` absolut
 The coin is pure CSS (no images) and lives in `index.html` inside `.stage`:
 
 - **Spin speed** — `animation: spin 6s ease-in-out infinite;` on `.coin`. Lower is faster, higher is slower; it wobbles between `rotateY(-25deg)` and `rotateY(25deg)`.
-- **Size** — `--size: min(220px, 54%);` on `.coin`. It is measured against the square `.stage`, so it scales with the layout.
+- **Size** — `--size: 50cqw;` on `.coin` (50% of the stage width, since `.stage` is a size container). At the full 600px stage that is a 300px coin; it scales down automatically with the layout.
 - **Thickness** — add or remove `.rim` spans in the HTML; each one uses a different `--z` offset.
 - **Face content** — the coin faces show your logo `assets/images/logo-240.png` (both faces duplicate it so the back reads correctly). Replace that file if you want a different image.
-- **Stage size** — `width: min(430px, 100%);` on `.stage`; the orbit is positioned inside it.
+- **Stage size** — `width: min(600px, 100%);` on `.stage`; the orbit is positioned inside it. The hero grid gives the visual column up to `min(600px, 48vw)`.
 
 ## Tweaking the orbit
 
 The five service labels ride a ring around the coin. The card class is `.orbit-card`, **not** `.card`, because `.card` styles the grid cards on the other pages.
 
 - **Speed** — `--t: 26s` on `.orbit`; the ring runs `ring` and the cards run `face`, both at that tempo.
-- **Radius** — `--r: 178px` on `.orbit`. Smaller screens override it at 620px, 480px, and 400px.
+- **Radius** — `--r: 36cqw` on `.orbit` (36% of the stage width). Phone widths tighten it to `33cqw` at 620px and `31cqw` at 400px so the cards never touch the screen edges. Card text, padding, and icons also scale in `cqw`.
 - **Tilt** — `.tilt` applies `rotateX(calc(var(--tilt) * -1))` with `--tilt: 14deg` on `.stage`, so the ring sits like a halo.
 - **More or fewer cards** — add/remove `.slot` elements and space `--a` evenly: 3 at 0°/120°/240°, 5 at 72° steps, 6 at 60° steps.
 - **Labels** — edit the text inside `.orbit-card`; each has an `.oc-icon` plus a short label.
