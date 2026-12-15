@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | David Nyamekye</title>
-  <meta name="description" content="Selected projects by David Nyamekye: Play Book, an IT helpdesk and asset management app, and this portfolio.">
+  <meta name="description" content="Selected projects by David Nyamekye: marketplaces, e-commerce stores, learning platforms, fintech dashboards and playful web apps built in Accra, Ghana.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Projects — David Nyamekye">
   <meta property="og:description" content="Web apps and websites built by David Nyamekye in Accra, Ghana.">
@@ -71,19 +71,71 @@
       <div class="container">
         <div class="card-grid grid-2">
           <article class="card project-card reveal">
-            <img src="assets/images/project-play-book.jpg" alt="Play Book home page: “Ask the question that actually matters” above a sample question card" width="1200" height="675" loading="lazy">
+            <img src="assets/images/project-trustlink.jpg" alt="TrustLink marketplace home page: “Buy &amp; Sell with Trust in Ghana”, with Start Shopping and Become a Vendor buttons" width="1200" height="675" loading="lazy">
             <div class="project-body">
-              <span class="tag">Web app</span>
-              <h3>Play Book</h3>
-              <p>A playful relationship web app: share a crush link, collect notes, and send shareable apology letters. It installs like an app and keeps working offline.</p>
+              <span class="tag">Marketplace</span>
+              <h3>TrustLink</h3>
+              <p>A Ghanaian marketplace built around trust: verified vendors, Mobile Money checkout, and separate dashboards for buyers, vendors, and admins.</p>
               <ul class="project-facts">
-                <li><strong>Problem</strong>Saying sorry or admitting a crush can feel awkward in a normal chat.</li>
-                <li><strong>What I built</strong>Share-a-link crush notes and shareable apology letters, installable like an app.</li>
-                <li><strong>Tech</strong>Web app · installable · works offline</li>
+                <li><strong>Problem</strong>Online shopping in Ghana is held back by trust — buyers can’t tell who is real, and small vendors can’t afford a storefront.</li>
+                <li><strong>What I built</strong>A PWA with buyer, vendor, and admin dashboards, cart and checkout, vendor storefronts, reviews, and Mobile Money, Vodafone Cash, and card payment options.</li>
+                <li><strong>Tech</strong>Vanilla JS · Tailwind CSS · Supabase</li>
               </ul>
               <div class="project-links">
-                <a class="text-link" href="https://play-book-three.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
-                <a class="text-link" href="https://github.com/nyamekyedavid663-bit/play-book" target="_blank" rel="noopener">Source ↗</a>
+                <a class="text-link" href="https://github.com/Kd-svg427/Trust-link" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-rita.jpg" alt="Rita Jeans home page: “Premium Denim, Crafted for Accra” with Shop Now and View Sale buttons" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">E-commerce</span>
+              <h3>Rita Jeans</h3>
+              <p>A denim storefront for Accra: a fast catalog with flash sales and a cart, checked out over WhatsApp, backed by a Node and MongoDB admin.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>The shop was selling through WhatsApp posts, so products, sizes, and orders lived in chats instead of a catalog.</li>
+                <li><strong>What I built</strong>A React storefront with search, filters, and reviews; cart and wishlist; flash-sale countdowns; guest checkout via WhatsApp; and an admin area for products and orders.</li>
+                <li><strong>Tech</strong>React · Node.js · Express · MongoDB</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://rita-jeans.netlify.app" target="_blank" rel="noopener">Live site ↗</a>
+                <a class="text-link" href="https://github.com/global24-7/rita" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-jbrain.jpg" alt="Cohort learning platform home page: “Learn. Build. Launch.” with Browse Courses and Watch Demo buttons" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Learning platform</span>
+              <h3>JBrain Tech LMS</h3>
+              <p>A cohort-based learning platform: weekly lessons, live sessions, peer-reviewed assignments, verifiable certificates — plus an AI study buddy grounded in the course material.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Running a bootcamp across spreadsheets, WhatsApp, and Zoom makes progress, payments, and certificates hard to track.</li>
+                <li><strong>What I built</strong>Cohorts with drip content and live sessions, peer-reviewed assignments, verifiable certificates, Stripe and Paystack checkout, and a RAG-powered AI study buddy.</li>
+                <li><strong>Tech</strong>Next.js · TypeScript · Supabase · Tailwind CSS</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://jbrain-skills.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
+                <a class="text-link" href="https://github.com/kingdevil33/startech" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-globaltrade.jpg" alt="Global Trade landing page: “Grow Your Wealth With Luxury Assets” over a trading chart, with Start Investing and Login buttons" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Fintech</span>
+              <h3>Global Trade</h3>
+              <p>An investment platform for Ghana: members watch deposits and returns in one dashboard, while admins verify payments and manage the books.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Investment groups need a clear, auditable record of who paid what and what they have earned.</li>
+                <li><strong>What I built</strong>Member dashboards for deposits, withdrawals, and earnings; Paystack checkout verified server-side; webhooks that update balances; and an admin area for approvals and reports.</li>
+                <li><strong>Tech</strong>React · Vite · Supabase · Paystack</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/nyamekyedavid663-bit/Global-Trade" target="_blank" rel="noopener">Source ↗</a>
               </div>
             </div>
           </article>
@@ -101,6 +153,125 @@
               </ul>
               <div class="project-links">
                 <a class="text-link" href="https://github.com/nyamekyedavid663-bit/it-helpdesk-asset-management" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-eog.jpg" alt="E.O.G Savings home page: “Save together. Grow together.” with member login and savings stats" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Fintech</span>
+              <h3>E.O.G Group Savings</h3>
+              <p>A group savings (susu) platform where members contribute on a schedule, track every cedi, and admins pull clean reports at month end.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Community savings groups rely on paper cards and memory, which makes balances easy to dispute.</li>
+                <li><strong>What I built</strong>Member registration and login, contribution tracking with live balances, savings schedules, TheTeller mobile-money payments, and an admin dashboard with member and collection reports.</li>
+                <li><strong>Tech</strong>HTML · CSS · Vanilla JS · Express · TheTeller</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="contact.html">Ask for a demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-campus.jpg" alt="Campus home page: “Courses, video lessons and assignments — organized.” with sign-in and course catalog links" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Learning platform</span>
+              <h3>Campus</h3>
+              <p>A lightweight course platform: teachers build courses week by week and upload video lessons, students enroll and submit assignments, admins keep it running.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Small schools and training teams need a simple LMS they can run themselves, not an enterprise contract.</li>
+                <li><strong>What I built</strong>Course and week builders, video lessons, enrollment, progress tracking, assignment submissions with grading and feedback, and role-based admin tools.</li>
+                <li><strong>Tech</strong>Next.js · React · Tailwind CSS</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="contact.html">Ask for a demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-greenfield.jpg" alt="Greenfield Academy home page: “Shaping Futures at Greenfield Academy” with an Apply Now button" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">School portal</span>
+              <h3>Greenfield Academy</h3>
+              <p>A school website and portal in one: public admissions pages plus dashboards for students, teachers, and admins covering fees, courses, assignments, and leave.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Parents and staff were tracking fees, results, and notices through paper and group chats.</li>
+                <li><strong>What I built</strong>A public site with admissions and academics pages; secure logins; student fee and announcement views; teacher courses, assignments, feedback, leave, and reports; and admin user and fee management.</li>
+                <li><strong>Tech</strong>React · Vite · Node.js · Express · SQLite</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="contact.html">Ask for a demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-play-book.jpg" alt="Play Book home page: “Ask the question that actually matters” above a sample question card" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Web app</span>
+              <h3>Play Book</h3>
+              <p>A playful relationship web app: share a crush link, collect notes, and send shareable apology letters. It installs like an app and keeps working offline.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Saying sorry or admitting a crush can feel awkward in a normal chat.</li>
+                <li><strong>What I built</strong>Share-a-link crush notes and shareable apology letters, installable like an app.</li>
+                <li><strong>Tech</strong>Web app · installable · works offline</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="https://play-book-three.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-prankme.jpg" alt="PrankMe home page: “Fake Text Message Generator” with Start pranking and Try WhatsApp buttons" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Web app</span>
+              <h3>PrankMe</h3>
+              <p>A fake chat and screenshot generator for iMessage, WhatsApp, Instagram, Snapchat, Telegram, and more — live phone preview and one-click PNG export.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Creators need believable phone screenshots for skits and posts without staging a real phone.</li>
+                <li><strong>What I built</strong>Browser-only generators for eight app styles — iMessage, WhatsApp, Instagram, Android SMS, Snapchat, Telegram, Gmail, and call history — with editable messages, a live device preview, and instant PNG download. Nothing is stored.</li>
+                <li><strong>Tech</strong>Next.js · React · Tailwind CSS</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="contact.html">Ask for a demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-crush.jpg" alt="Crush Page Generator form with fields for name, message, and the big question on a pink background" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Fun project</span>
+              <h3>Crush Page Generator</h3>
+              <p>Make a shareable crush page: write the message and the big question, send the link, and watch the No button run away.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>Asking someone out over text is terrifying; a tiny custom page makes it fun instead.</li>
+                <li><strong>What I built</strong>A form that generates a private link, a playful page with a dodging No button, confetti on Yes, and a WhatsApp reply so the sender hears back.</li>
+                <li><strong>Tech</strong>Node.js · Express · EJS · SQLite</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="contact.html">Ask for a demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <img src="assets/images/project-sweetheart.jpg" alt="Sweetheart landing page with a pink heart mark and Log in, Sign up, and View 12 Remix Demos buttons" width="1200" height="675" loading="lazy">
+            <div class="project-body">
+              <span class="tag">Playground</span>
+              <h3>Sweetheart</h3>
+              <p>A romantic little playground: twelve animated love-note builds — particle constellations, a Three.js rose, a memory timeline, a playlist — behind a soft login.</p>
+              <ul class="project-facts">
+                <li><strong>Problem</strong>A personal gift should feel handmade, not like a template card.</li>
+                <li><strong>What I built</strong>A small Next.js app with login and signup, plus twelve original animated pages built with canvas, GSAP, Framer Motion, and Three.js.</li>
+                <li><strong>Tech</strong>Next.js · React · Three.js · GSAP</li>
+              </ul>
+              <div class="project-links">
+                <a class="text-link" href="contact.html">Ask for a demo ↗</a>
               </div>
             </div>
           </article>

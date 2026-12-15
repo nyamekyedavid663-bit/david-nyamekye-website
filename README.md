@@ -29,7 +29,17 @@ david-nyamekye-website/
         ├── favicon-180.png     iOS home-screen icon
         ├── favicon.png         Original 128px source
         ├── og-image.jpg        1200x630 social preview card
+        ├── project-trustlink.jpg    Screenshot of the TrustLink marketplace home page
+        ├── project-rita.jpg         Screenshot of the live Rita Jeans home page
+        ├── project-jbrain.jpg       Screenshot of the live JBrain Tech LMS home page
+        ├── project-globaltrade.jpg  Screenshot of the Global Trade home page
+        ├── project-eog.jpg          Screenshot of the E.O.G Group Savings home page
+        ├── project-campus.jpg       Screenshot of the Campus home page
+        ├── project-greenfield.jpg   Screenshot of the Greenfield Academy home page
         ├── project-play-book.jpg     Screenshot of the live Play Book home page
+        ├── project-prankme.jpg      Screenshot of the PrankMe home page
+        ├── project-crush.jpg        Screenshot of the Crush Page Generator form
+        ├── project-sweetheart.jpg   Screenshot of the Sweetheart landing page
         ├── project-portfolio.jpg     Screenshot of this site's home page
         └── project-helpdesk.jpg     Screenshot of the locally run manager dashboard
 ```
@@ -98,7 +108,7 @@ The script rewrites `<link rel="canonical">`, `og:url`, makes `og:image` absolut
 - Colours, spacing, fonts, and radii are CSS variables at the top of `css/style.css`.
 - The reveal animation is opt-in: add `reveal` to any element and IntersectionObserver handles it.
 - Update the year automatically via the `<span data-year>` element in each footer.
-- Replace project SVGs in `assets/images/` with real screenshots when available, and keep meaningful `alt` text.
+- Project screenshots live in `assets/images/project-*.jpg`; keep them at 1200×675 and write meaningful `alt` text.
 
 ## Tweaking the hero coin
 

@@ -656,6 +656,7 @@ p { margin: 0 0 1.1rem; color: var(--color-muted); }
 }
 .project-card:hover img { transform: scale(1.04); }
 .project-body { padding: 1.5rem 1.7rem 1.7rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+.project-body .tag { align-self: flex-start; }
 .project-body h3 { margin: 0; }
 .project-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 1.2rem; }
 .text-link {
