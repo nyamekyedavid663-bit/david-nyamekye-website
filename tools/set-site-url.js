@@ -41,7 +41,8 @@ for (const page of PAGES) {
   const original = fs.readFileSync(file, "utf8");
   let html = original;
 
-  const canonicalHref = page === "index" ? `${url}/` : `${url}/${page}.html`;
+  // cleanUrls is enabled in vercel.json, so canonical/social URLs have no .html suffix.
+  const canonicalHref = page === "index" ? `${url}/` : `${url}/${page}`;
 
   // og:image / twitter:image must be absolute.
   html = html.replace(/(<meta property="og:image" content=")[^"]*(">)/, `$1${url}${OG_IMAGE}$2`);
@@ -76,7 +77,7 @@ for (const page of PAGES) {
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10);
 const entries = PAGES.map((page) => {
-  const loc = page === "index" ? `${url}/` : `${url}/${page}.html`;
+  const loc = page === "index" ? `${url}/` : `${url}/${page}`;
   const priority = page === "index" ? "1.0" : "0.8";
   return [
     "  <url>",
